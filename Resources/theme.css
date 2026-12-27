@@ -1,0 +1,602 @@
+/* ==========================================================================
+   YouTube Music for Mac — Yerel UX & Spotify-Tarzı Tema Katmanı
+   Tüm kurallar html.ytm-mac-theme altında kapsamlıdır; menüden kapatılabilir.
+   ========================================================================== */
+
+:root {
+  --ytm-accent: rgb(235, 68, 58);
+  --ytm-accent-rgb: 235, 68, 58;
+  --ytm-bg: #0b0b0b;
+  --ytm-sidebar: #0e0e0e;
+  --ytm-surface: #161616;
+  --ytm-player: rgba(8, 8, 8, 0.94);
+  --ytm-hairline: rgba(255, 255, 255, 0.07);
+  --ytm-drawer-width: 380px;
+}
+
+/* ---------- Temel tipografi & yüzeyler ---------- */
+html.ytm-mac-theme,
+html.ytm-mac-theme body {
+  --ytmusic-background: var(--ytm-bg) !important;
+  --ytmusic-color-black1: #141414 !important;
+  --ytmusic-color-black4: var(--ytm-bg) !important;
+  --ytmusic-nav-bar: rgba(11, 11, 11, 0.72) !important;
+  --ytmusic-player-bar-background: var(--ytm-player) !important;
+  --ytmusic-player-bar-height: 88px !important;
+  --ytmusic-nav-bar-height: 60px !important;
+  background-color: var(--ytm-bg) !important;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.ytm-mac-theme h1,
+html.ytm-mac-theme h2,
+html.ytm-mac-theme .title,
+html.ytm-mac-theme yt-formatted-string {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif !important;
+}
+
+/* İnce macOS kaydırma çubukları */
+html.ytm-mac-theme ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+html.ytm-mac-theme ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html.ytm-mac-theme ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+html.ytm-mac-theme ::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ---------- Dinamik kapak ışıltısı (üst arka plan) ---------- */
+#ytm-ambient-glow {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 400px;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(var(--ytm-accent-rgb), 0.30) 0%,
+    rgba(var(--ytm-accent-rgb), 0.11) 46%,
+    rgba(11, 11, 11, 0) 100%
+  );
+  transition: background 0.8s ease;
+}
+html.ytm-mac-theme #ytm-ambient-glow {
+  display: block;
+}
+
+html.ytm-mac-theme ytmusic-browse-response,
+html.ytm-mac-theme #browse-page,
+html.ytm-mac-theme ytmusic-section-list-renderer {
+  background: transparent !important;
+}
+
+html.ytm-mac-theme ytmusic-fullbleed-thumbnail-renderer .image-wrapper::after,
+html.ytm-mac-theme #background-gradient.ytmusic-browse-response {
+  opacity: 0.32 !important;
+}
+
+/* ---------- Üst çubuk & gömülü trafik ışıkları ---------- */
+html.ytm-mac-theme #nav-bar-background.ytmusic-app-layout {
+  background: rgba(11, 11, 11, 0.68) !important;
+  backdrop-filter: blur(22px) saturate(1.3) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.3) !important;
+  border-bottom: 1px solid var(--ytm-hairline) !important;
+}
+
+html.ytm-mac-theme ytmusic-nav-bar {
+  height: 60px !important;
+  padding-right: 16px !important;
+}
+
+/* Trafik ışıkları sol üstte (78px) temiz otursun, logo gizlensin */
+html.ytm-mac-theme ytmusic-nav-bar .left-content.ytmusic-nav-bar {
+  padding-left: 78px !important;
+  width: auto !important;
+  min-width: 196px !important;
+  gap: 8px !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+}
+
+html.ytm-mac-theme ytmusic-nav-bar .left-content a,
+html.ytm-mac-theme ytmusic-nav-bar .left-content picture,
+html.ytm-mac-theme ytmusic-nav-bar .left-content img.logo,
+html.ytm-mac-theme ytmusic-nav-bar .left-content .logo {
+  display: none !important;
+}
+
+/* Geri / İleri düğmeleri (JS tarafından eklenir) */
+#ytm-mac-nav-arrows {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-left: 2px;
+}
+html.ytm-mac-theme #ytm-mac-nav-arrows {
+  display: inline-flex;
+}
+.ytm-nav-arrow {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.12s;
+  padding: 0;
+}
+.ytm-nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.ytm-nav-arrow:active {
+  transform: scale(0.94);
+}
+
+/* Arama kutusu (Spotify / macOS kapsül stili + ⌘K ipucu) */
+html.ytm-mac-theme ytmusic-nav-bar .center-content.ytmusic-nav-bar {
+  padding-left: 20px !important;
+}
+html.ytm-mac-theme ytmusic-search-box .search-box.ytmusic-search-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  border-radius: 999px !important;
+  height: 38px !important;
+  transition: background 0.15s, border-color 0.15s !important;
+}
+html.ytm-mac-theme ytmusic-search-box[opened] .search-box.ytmusic-search-box,
+html.ytm-mac-theme ytmusic-search-box .search-box.ytmusic-search-box:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+html.ytm-mac-theme ytmusic-search-box #suggestion-list {
+  border-radius: 14px !important;
+  margin-top: 6px !important;
+  background: #181818 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65) !important;
+}
+#ytm-cmdk-badge {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-right: 12px;
+  pointer-events: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+html.ytm-mac-theme ytmusic-search-box:not([has-query]) #ytm-cmdk-badge {
+  display: inline-flex;
+}
+
+/* Premium üye için gereksiz yükseltme / promosyon öğelerini gizle */
+html.ytm-mac-theme ytmusic-mealbar-promo-renderer,
+html.ytm-mac-theme ytmusic-guide-entry-renderer[is-upgrade],
+html.ytm-mac-theme a[href*="music_premium"],
+html.ytm-mac-theme ytmusic-upsell-dialog-renderer,
+html.ytm-mac-theme ytmusic-pivot-bar-item-renderer[tab-id="SPunlimited"] {
+  display: none !important;
+}
+
+/* ---------- Sol kenar çubuğu (Kitaplık) ---------- */
+html.ytm-mac-theme #guide-wrapper.ytmusic-app-layout,
+html.ytm-mac-theme ytmusic-guide-renderer,
+html.ytm-mac-theme #mini-guide-background.ytmusic-app-layout,
+html.ytm-mac-theme #mini-guide.ytmusic-app-layout {
+  background: var(--ytm-sidebar) !important;
+  border-right: 1px solid var(--ytm-hairline) !important;
+}
+
+html.ytm-mac-theme ytmusic-guide-entry-renderer {
+  width: auto !important;
+  border-radius: 10px !important;
+  margin: 2px 10px !important;
+  transition: background 0.14s ease !important;
+}
+html.ytm-mac-theme ytmusic-guide-entry-renderer:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+}
+html.ytm-mac-theme ytmusic-guide-entry-renderer[active] {
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+html.ytm-mac-theme ytmusic-guide-entry-renderer[active] .title.ytmusic-guide-entry-renderer {
+  color: #fff !important;
+  font-weight: 600 !important;
+}
+html.ytm-mac-theme ytmusic-guide-section-renderer #divider {
+  border-color: var(--ytm-hairline) !important;
+  margin: 12px 16px !important;
+}
+
+/* ---------- Bağlamsal ana sayfa selamlaması ---------- */
+#ytm-home-greeting {
+  display: none;
+  width: var(--ytmusic-content-width, 100%);
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 24px 0 4px 0;
+  box-sizing: border-box;
+}
+html.ytm-mac-theme.ytm-on-home #ytm-home-greeting {
+  display: block;
+}
+#ytm-home-greeting h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.028em;
+  color: #ffffff;
+  line-height: 1.15;
+}
+#ytm-home-greeting p {
+  margin: 4px 0 0 0;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+/* ---------- Ruh hali çipleri & kartlar ---------- */
+html.ytm-mac-theme ytmusic-chip-cloud-chip-renderer a.ytmusic-chip-cloud-chip-renderer {
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  transition: background 0.15s, color 0.15s !important;
+}
+html.ytm-mac-theme ytmusic-chip-cloud-chip-renderer a.ytmusic-chip-cloud-chip-renderer:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+html.ytm-mac-theme ytmusic-chip-cloud-chip-renderer[is-selected] a.ytmusic-chip-cloud-chip-renderer {
+  background: #ffffff !important;
+  color: #0b0b0b !important;
+  border-color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Kart kapakları ve liste satırları */
+html.ytm-mac-theme ytmusic-two-row-item-renderer .image-wrapper,
+html.ytm-mac-theme ytmusic-two-row-item-renderer yt-img-shadow,
+html.ytm-mac-theme ytmusic-responsive-list-item-renderer yt-img-shadow {
+  border-radius: 8px !important;
+  overflow: hidden !important;
+}
+html.ytm-mac-theme ytmusic-two-row-item-renderer[aspect-ratio="MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE"] .thumbnail-overlay {
+  border-radius: 8px !important;
+}
+html.ytm-mac-theme ytmusic-two-row-item-renderer {
+  border-radius: 10px !important;
+  transition: background 0.16s ease !important;
+}
+html.ytm-mac-theme ytmusic-responsive-list-item-renderer {
+  border-radius: 8px !important;
+  transition: background 0.14s ease !important;
+}
+html.ytm-mac-theme ytmusic-responsive-list-item-renderer:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* ---------- Spotify-tarzı alt oynatıcı çubuğu ---------- */
+html.ytm-mac-theme ytmusic-player-bar {
+  height: 88px !important;
+  background: var(--ytm-player) !important;
+  backdrop-filter: blur(26px) saturate(1.4) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(1.4) !important;
+  border-top: 1px solid var(--ytm-hairline) !important;
+  display: grid !important;
+  grid-template-columns: minmax(260px, 1.25fr) minmax(220px, 0.95fr) minmax(240px, 1.15fr) !important;
+  grid-template-areas: "middle start end" !important;
+  align-items: center !important;
+  padding: 0 16px !important;
+  box-sizing: border-box !important;
+  --paper-slider-active-color: var(--ytm-accent) !important;
+  --paper-slider-knob-color: #ffffff !important;
+  --paper-slider-container-color: rgba(255, 255, 255, 0.16) !important;
+  --paper-slider-secondary-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* Sol bölge: Şarkı kapağı + adı + sanatçı + Beğen (geniş metin alanı) */
+html.ytm-mac-theme ytmusic-player-bar .middle-controls.ytmusic-player-bar {
+  grid-area: middle !important;
+  justify-content: flex-start !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 10px 0 0 !important;
+}
+html.ytm-mac-theme ytmusic-player-bar .content-info-wrapper.ytmusic-player-bar {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+}
+html.ytm-mac-theme ytmusic-player-bar .thumbnail-image-wrapper.ytmusic-player-bar,
+html.ytm-mac-theme ytmusic-player-bar img.image.ytmusic-player-bar {
+  width: 52px !important;
+  height: 52px !important;
+  border-radius: 6px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45) !important;
+  flex-shrink: 0 !important;
+}
+
+/* UX Düzeltmesi: Beğen önde, Beğenme (👎) ayrık ve sönük */
+html.ytm-mac-theme ytmusic-player-bar ytmusic-like-button-renderer,
+html.ytm-mac-theme ytmusic-player-bar #like-button-renderer {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 2px !important;
+  flex-shrink: 0 !important;
+}
+html.ytm-mac-theme ytmusic-player-bar ytmusic-like-button-renderer .like,
+html.ytm-mac-theme ytmusic-player-bar #like-button-renderer .like {
+  order: 1 !important;
+}
+html.ytm-mac-theme ytmusic-player-bar ytmusic-like-button-renderer .dislike,
+html.ytm-mac-theme ytmusic-player-bar #like-button-renderer .dislike {
+  order: 2 !important;
+  opacity: 0.25 !important;
+  margin-left: 6px !important;
+  transform: scale(0.9) !important;
+  transition: opacity 0.15s ease, transform 0.15s ease !important;
+}
+html.ytm-mac-theme ytmusic-player-bar ytmusic-like-button-renderer .dislike:hover,
+html.ytm-mac-theme ytmusic-player-bar #like-button-renderer .dislike:hover {
+  opacity: 0.92 !important;
+  transform: scale(1) !important;
+}
+html.ytm-mac-theme ytmusic-player-bar ytmusic-like-button-renderer[like-status="LIKE"] .like {
+  color: var(--ytm-accent) !important;
+}
+
+/* Orta bölge: Önceki / Beyaz yuvarlak Oynat / Sonraki + tek satır süre */
+html.ytm-mac-theme ytmusic-player-bar .left-controls.ytmusic-player-bar {
+  grid-area: start !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  margin: 0 !important;
+  padding-top: 2px !important;
+}
+html.ytm-mac-theme ytmusic-player-bar .left-controls-buttons.ytmusic-player-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+}
+html.ytm-mac-theme ytmusic-player-bar #play-pause-button {
+  background: #ffffff !important;
+  color: #0b0b0b !important;
+  border-radius: 999px !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  transition: transform 0.12s ease !important;
+}
+html.ytm-mac-theme ytmusic-player-bar #play-pause-button:hover {
+  transform: scale(1.06) !important;
+}
+html.ytm-mac-theme ytmusic-player-bar #play-pause-button yt-icon,
+html.ytm-mac-theme ytmusic-player-bar #play-pause-button .yt-icon-shape,
+html.ytm-mac-theme ytmusic-player-bar #play-pause-button svg {
+  width: 22px !important;
+  height: 22px !important;
+  color: #0b0b0b !important;
+  fill: #0b0b0b !important;
+}
+html.ytm-mac-theme ytmusic-player-bar .time-info.ytmusic-player-bar {
+  font-size: 11px !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums !important;
+  color: rgba(255, 255, 255, 0.56) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Sağ bölge: Şarkı|Video, Mini Oynatıcı, Ses, Karıştır, Tekrar, Yan Panel */
+html.ytm-mac-theme ytmusic-player-bar .right-controls.ytmusic-player-bar {
+  grid-area: end !important;
+  justify-content: flex-end !important;
+  margin: 0 !important;
+}
+html.ytm-mac-theme ytmusic-player-bar .right-controls-buttons.ytmusic-player-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+}
+
+#ytm-mac-player-extras {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-right: 4px;
+}
+html.ytm-mac-theme #ytm-mac-player-extras {
+  display: inline-flex;
+}
+.ytm-av-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 999px;
+  padding: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  height: 26px;
+  box-sizing: border-box;
+}
+.ytm-av-pill.hidden {
+  display: none !important;
+}
+.ytm-av-pill button {
+  background: transparent;
+  border: 0;
+  color: rgba(255, 255, 255, 0.65);
+  padding: 0 9px;
+  height: 20px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background 0.15s, color 0.15s;
+}
+.ytm-av-pill button.active {
+  background: rgba(var(--ytm-accent-rgb), 0.92);
+  color: #ffffff;
+}
+.ytm-mini-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.72);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+}
+.ytm-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.11);
+  color: #ffffff;
+}
+
+/* İlerleme çubuğu vurgu rengi */
+html.ytm-mac-theme #progress-bar.ytmusic-player-bar {
+  --paper-slider-active-color: var(--ytm-accent) !important;
+  --paper-slider-knob-color: #ffffff !important;
+}
+
+/* ---------- Sağdan Açılan "Şu An Çalıyor" Yan Paneli ---------- */
+html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-player-page {
+  left: auto !important;
+  right: 0 !important;
+  width: var(--ytm-drawer-width) !important;
+  top: 60px !important;
+  height: calc(100vh - 60px - 88px) !important;
+  background: var(--ytm-sidebar) !important;
+  border-left: 1px solid var(--ytm-hairline) !important;
+  box-shadow: -14px 0 42px rgba(0, 0, 0, 0.52) !important;
+  z-index: 5 !important;
+  padding: 0 !important;
+}
+
+html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-app[player-page-open],
+html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-app-layout[player-page-open] {
+  overflow-y: auto !important;
+}
+
+@media (min-width: 1260px) {
+  html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-app-layout[player-page-open] #browse-page,
+  html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-app-layout[player-page-open] #search-page {
+    margin-right: var(--ytm-drawer-width) !important;
+    transition: margin-right 0.22s ease !important;
+  }
+}
+
+html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-player-page .content.ytmusic-player-page {
+  display: flex !important;
+  flex-direction: column !important;
+  padding: 14px 16px 0 16px !important;
+  gap: 10px !important;
+  height: 100% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-player-page #main-panel {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  align-items: center !important;
+}
+
+html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-player-page #player.ytmusic-player-page {
+  max-width: 348px !important;
+  max-height: 224px !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+  margin: 0 auto !important;
+}
+
+html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-player-page .av-toggle.ytmusic-player-page {
+  margin: 0 0 8px 0 !important;
+}
+
+html.ytm-mac-theme.ytm-drawer-mode:not(.ytm-player-expanded) ytmusic-player-page #side-panel {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#ytm-drawer-expand-btn {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  z-index: 30;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(20, 20, 20, 0.85);
+  color: rgba(255, 255, 255, 0.85);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+}
+html.ytm-mac-theme.ytm-drawer-mode ytmusic-player-page #ytm-drawer-expand-btn {
+  display: inline-flex;
+}
+#ytm-drawer-expand-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+html.ytm-mac-theme ytmusic-player-page #selectionBar {
+  border-color: var(--ytm-accent) !important;
+}

@@ -1,0 +1,26 @@
+# Build & release artifacts
+build/
+review_pack/
+*.zip
+*.dmg
+*.app/
+*.app
+
+# Signing & certificates (never commit!)
+*.cer
+*.csr
+*.key
+*.p12
+*.pem
+*.mobileprovision
+*.provisionprofile
+
+# macOS & editor noise
+.DS_Store
+.AppleDouble
+.LSOverride
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
