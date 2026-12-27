@@ -28,7 +28,7 @@
     <key>CFBundleVersion</key>
     <string>3</string>
     <key>YooplaGitHubRepo</key>
-    <string></string>
+    <string>auludag/yoopla</string>
     <key>LSMinimumSystemVersion</key>
     <string>13.0</string>
     <key>LSApplicationCategoryType</key>
