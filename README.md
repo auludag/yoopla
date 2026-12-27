@@ -2,6 +2,20 @@
 
 A lightweight, native macOS music player wrapping `music.youtube.com` with 10 handcrafted themes, 5 skin-synced AppKit mini players, EN/TR localization, and custom Apple HIG app icons — signed and notarized with Apple Developer ID.
 
+## Screenshots
+
+| Silver Hi-Fi VU Deck | Vinyl Hi-Fi Lounge |
+| :---: | :---: |
+| ![Silver Hi-Fi VU Deck](docs/screenshots/analog-deck.jpg) | ![Vinyl Hi-Fi Lounge](docs/screenshots/vinyl-lounge.jpg) |
+
+| Sony Walkman TPS-L2 | Retro Winamp 2.91 |
+| :---: | :---: |
+| ![Sony Walkman TPS-L2](docs/screenshots/sony-walkman.jpg) | ![Retro Winamp 2.91](docs/screenshots/retro-winamp.jpg) |
+
+<p align="center">
+  <img src="docs/screenshots/ipod-classic.jpg" alt="iPod Classic" width="75%" />
+</p>
+
 ## Features
 
 - **Native & Lightweight:** Swift + AppKit + `WKWebView` Universal Binary (`arm64` + `x86_64`, macOS 13.0+, ~5 MB).
