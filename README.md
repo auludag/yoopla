@@ -30,7 +30,7 @@ A lightweight, native macOS music player wrapping `music.youtube.com` with 10 ha
 
 ## Installation
 
-1. Download the latest `Yoopla-v*-universal.zip` from **Releases**.
+1. Download the latest `Yoopla-v*-universal.zip` from [**Releases**](https://github.com/auludag/yoopla/releases/latest) (direct download: [Yoopla-v3.0-universal.zip](https://github.com/auludag/yoopla/releases/download/v3.0/Yoopla-v3.0-universal.zip)).
 2. Unzip and drag **Yoopla.app** into `/Applications`.
 3. Launch directly — signed and notarized with **Apple Developer ID** (`arm64` + `x86_64`), so no Gatekeeper warnings or `xattr` commands are needed.
 
